@@ -60,14 +60,15 @@ daftarMateri.forEach((materi, index) => {
 
   const tombol = document.createElement('button')
   tombol.textContent = 'Pelajari'
+  tombol.className = 'btn'
+
   tombol.onclick = () => {
-    tampilkanDetail(materi, tampilkanHalamanUtama)
+    tampilkanDetail(materi, () => location.reload())
   }
 
   card.append(nomor, judul, deskripsi, tombol)
   wadah.appendChild(card)
 })
-
 document.querySelector('#kirimPertanyaan').onclick = async () => {
   const isi = document.querySelector('#pertanyaan').value.trim()
 
